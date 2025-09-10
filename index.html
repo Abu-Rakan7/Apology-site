@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة اعتذار</title>
+    <style>
+      
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #5a5a5a;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            line-height: 1.6;
+            min-height: 100px; 
+        }
+
+        #message span {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>رسالة اعتذار إلى معلمتي الفاضلة</h1>
+    <p id="message"></p>
+    <button onclick="startTyping()">إعادة القراءة</button>
+</div>
+
+<script>
+   
+    const originalText = "معلمتي الفاضله، أتقدم لك بخالص الاعتذار عن ما بدر مني. أدرك تماماً أن تصرفي كان خاطئاً، وأعدك أنني سأكون أكثر حرصاً واهتماماً في المستقبل. شكراً لصبرك وتفهمك الدائمين. تلميذتك العنود الشهاري.";
+    const messageElement = document.getElementById('message');
+    let index = 0;
+    let typingInterval;
+
+    function startTyping() {
+      
+        messageElement.textContent = '';
+        index = 0;
+        clearInterval(typingInterval);
+
+        typingInterval = setInterval(() => {
+            if (index < originalText.length) {
+                messageElement.textContent += originalText.charAt(index);
+                index++;
+            } else {
+                clearInterval(typingInterval); 
+            }
+        }, 50); 
+    }
+
+
+    window.onload = startTyping;
+</script>
+
+</body>
+</html>
